@@ -1,0 +1,38 @@
+{
+  "name": "quan-ly-ban-hang",
+  "version": "1.0.0",
+  "description": "Phần mềm quản lý bán hàng cho shop nhỏ",
+  "main": "main.js",
+  "author": "Your Name",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "electron-rebuild -f -w better-sqlite3 && node scripts/prepare-vendor.js",
+    "build": "electron-builder --win",
+    "pack": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "electron-rebuild": "^3.2.9"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "jsbarcode": "^3.11.6"
+  },
+  "build": {
+    "appId": "com.yourname.quanlybanhang",
+    "productName": "Quan Ly Ban Hang",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "src/**/*", "node_modules/**/*"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
