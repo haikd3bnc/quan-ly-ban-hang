@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+src/vendor/
+database/
+.DS_Store
+Thumbs.db
