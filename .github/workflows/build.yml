@@ -21,7 +21,7 @@ jobs:
 
       - name: 3. Cài đặt dependencies
         shell: bash
-        run: npm ci # Lệnh này cài chính xác các phiên bản trong package-lock.json
+        run: npm install # Lệnh này cài chính xác các phiên bản trong package-lock.json
 
       - name: 4. Build ứng dụng với electron-builder
         run: npx electron-builder --win --publish never
