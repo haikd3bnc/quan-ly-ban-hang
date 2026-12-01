@@ -1,0 +1,32 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main ] # Tự động build mỗi khi bạn push code lên nhánh main
+  workflow_dispatch:   # Cho phép bạn bấm nút chạy thủ công trên GitHub
+
+jobs:
+  build-windows:
+    runs-on: windows-latest # Sử dụng máy ảo Windows mới nhất của GitHub
+
+    steps:
+      - name: 1. Lấy code từ repository
+        uses: actions/checkout@v4
+
+      - name: 2. Cài đặt Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: 3. Cài đặt dependencies
+        run: npm ci # Lệnh này cài chính xác các phiên bản trong package-lock.json
+
+      - name: 4. Build ứng dụng với electron-builder
+        run: npx electron-builder --win --publish never
+
+      - name: 5. Tải lên file cài đặt (.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuanLyBanHang-Windows-Installer
+          path: dist/*.exe # Lấy tất cả file .exe trong thư mục dist
