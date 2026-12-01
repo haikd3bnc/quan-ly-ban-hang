@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Màn hình khách hàng</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px;
+      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+      color: #fff; font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+    h1 { text-align: center; font-size: 42px; margin: 0 0 24px; }
+    #customer-cart { width: 100%; border-collapse: collapse; font-size: 22px; }
+    #customer-cart th, #customer-cart td {
+      padding: 16px 12px; text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+    #customer-cart th { color: #93c5fd; font-size: 18px; }
+    .customer-total {
+      margin-top: 30px; padding: 24px;
+      background: rgba(255,255,255,.1);
+      border-radius: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 36px; font-weight: bold;
+    }
+    #customer-total-amount { color: #fbbf24; }
+    .empty-msg { text-align: center; padding: 80px 0; color: #cbd5e1; font-size: 28px; }
+    .money { text-align: right; }
+  </style>
+</head>
+<body>
+  <h1>🛍️ Giỏ hàng của bạn</h1>
+  <table id="customer-cart">
+    <thead>
+      <tr>
+        <th>Sản phẩm</th>
+        <th style="width:10%">SL</th>
+        <th style="width:22%" class="money">Đơn giá</th>
+        <th style="width:22%" class="money">Thành tiền</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <div id="customer-empty" class="empty-msg">Chưa có sản phẩm nào</div>
+  <div class="customer-total">
+    <span>TỔNG CỘNG:</span>
+    <span id="customer-total-amount">0 đ</span>
+  </div>
+
+  <script>
+    const fmt = (n) => new Intl.NumberFormat('vi-VN').format(n) + ' đ';
+    window.api.onCustomerUpdate((data) => {
+      const tbody = document.querySelector('#customer-cart tbody');
+      const empty = document.getElementById('customer-empty');
+      tbody.innerHTML = '';
+      if (!data.items || data.items.length === 0) {
+        empty.style.display = 'block';
+      } else {
+        empty.style.display = 'none';
+        data.items.forEach(it => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${it.name || it.code}</td>
+            <td>${it.quantity}</td>
+            <td class="money">${fmt(it.unit_price)}</td>
+            <td class="money">${fmt(it.unit_price * it.quantity)}</td>`;
+          tbody.appendChild(tr);
+        });
+      }
+      document.getElementById('customer-total-amount').textContent = fmt(data.total || 0);
+    });
+  </script>
+</body>
+</html>
